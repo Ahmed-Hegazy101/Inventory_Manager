@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inventory_Manager", "Inventory_Manager\Inventory_Manager.csproj", "{9B82AC22-0E56-4527-941B-D2CB1E6A4639}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9B82AC22-0E56-4527-941B-D2CB1E6A4639}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B82AC22-0E56-4527-941B-D2CB1E6A4639}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B82AC22-0E56-4527-941B-D2CB1E6A4639}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B82AC22-0E56-4527-941B-D2CB1E6A4639}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2087018C-584A-4768-9211-AE4A6808E0EA}
+	EndGlobalSection
+EndGlobal
