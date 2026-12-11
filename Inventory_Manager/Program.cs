@@ -1,15 +1,26 @@
+using Inventory_Manager.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace Inventory_Manager
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("CS")));
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                await DbSeeder.SeedAsync(dbContext);
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
