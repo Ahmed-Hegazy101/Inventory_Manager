@@ -1,0 +1,32 @@
+﻿@model Inventory_Manager.Models.Supplier
+@{
+    ViewData["Title"] = "Supplier Details";
+}
+
+<div class="card p-4">
+    <h3 class="mb-3">Supplier Details</h3>
+    <dl class="row mb-4">
+        <dt class="col-sm-3 text-secondary">Name</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3 text-secondary">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3 text-secondary">Phone</dt>
+        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Phone) ? "—" : Model.Phone)</dd>
+
+        <dt class="col-sm-3 text-secondary">Linked Products</dt>
+        <dd class="col-sm-9">
+            <span class="badge bg-info text-dark me-2">@Model.Products.Count</span>
+            <a asp-controller="Products" asp-action="Index" asp-route-supplierId="@Model.Id"
+               class="btn btn-sm btn-outline-info">
+                View Products for this Supplier
+            </a>
+        </dd>
+    </dl>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+</div>

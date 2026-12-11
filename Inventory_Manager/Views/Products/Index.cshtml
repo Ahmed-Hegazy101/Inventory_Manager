@@ -1,0 +1,109 @@
+﻿@model Inventory_Manager.ViewModels.ProductIndexViewModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="mb-0">Products</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="ExportCsv"
+           asp-route-searchTerm="@Model.SearchTerm"
+           asp-route-categoryId="@Model.CategoryId"
+           asp-route-supplierId="@Model.SupplierId"
+           class="btn btn-outline-info">
+            Export CSV
+        </a>
+        <a asp-action="Create" class="btn btn-accent">+ New Product</a>
+    </div>
+</div>
+
+<div class="card p-3 mb-3">
+    <form method="get" asp-action="Index" class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small text-secondary">Search (Name or SKU)</label>
+            <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control"
+                   placeholder="Product name or SKU..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small text-secondary">Category</label>
+            <select name="categoryId" asp-items="Model.Categories" class="form-select">
+                <option value="">All Categories</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small text-secondary">Supplier</label>
+            <select name="supplierId" asp-items="Model.Suppliers" class="form-select">
+                <option value="">All Suppliers</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-accent w-100">Filter</button>
+            @if (!string.IsNullOrWhiteSpace(Model.SearchTerm) || Model.CategoryId.HasValue || Model.SupplierId.HasValue)
+            {
+                <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+            }
+        </div>
+    </form>
+</div>
+
+<div class="card p-3">
+    @if (Model.Products.Count == 0)
+    {
+        <div class="text-center py-4 text-secondary">
+            No products found matching your search or filter criteria.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>SKU</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Category</th>
+                        <th>Brand</th>
+                        <th>Supplier</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Products)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td><code>@item.SKU</code></td>
+                            <td>@item.Price.ToString("C")</td>
+                            <td>
+                                @if (item.StockQuantity == 0)
+                                {
+                                    <span class="badge badge-outstock">Out of stock (0)</span>
+                                }
+                                else if (item.StockQuantity <= 5)
+                                {
+                                    <span class="badge badge-lowstock">Low stock (@item.StockQuantity)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-instock">In stock (@item.StockQuantity)</span>
+                                }
+                            </td>
+                            <td>@item.Category?.Name</td>
+                            <td>@item.Brand?.Name</td>
+                            <td>@item.Supplier?.Name</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Details</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_Pagination" model="@((Model.CurrentPage, Model.TotalPages, Model.TotalCount, Model.SearchTerm, Model.CategoryId, Model.SupplierId, "Products", false))" />
+    }
+</div>
