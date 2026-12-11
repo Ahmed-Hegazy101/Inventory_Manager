@@ -1,0 +1,51 @@
+﻿@model Inventory_Manager.ViewModels.LookupListViewModel
+
+<div id="lookupListWrapper" data-current-page="@Model.CurrentPage">
+    @if (Model.Items.Count == 0)
+    {
+        <div class="text-center py-4 text-secondary">
+            No categories found matching your search.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Products</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)</td>
+                            <td><span class="badge bg-secondary">@item.ProductCount</span></td>
+                            <td class="text-end text-nowrap">
+                                <button type="button" class="btn btn-sm btn-outline-info btn-ajax-details"
+                                        data-id="@item.Id">
+                                    Details
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-warning btn-ajax-edit"
+                                        data-id="@item.Id">
+                                    Edit
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger btn-ajax-delete"
+                                        data-id="@item.Id" data-name="@item.Name">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_Pagination" model="@((Model.CurrentPage, Model.TotalPages, Model.TotalCount, Model.SearchTerm, (int?)null, (int?)null, "Categories", true))" />
+    }
+</div>

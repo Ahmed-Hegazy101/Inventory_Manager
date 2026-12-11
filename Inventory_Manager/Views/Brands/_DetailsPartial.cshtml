@@ -1,0 +1,16 @@
+﻿@model Inventory_Manager.ViewModels.LookupItemViewModel
+
+<dl class="row mb-3">
+    <dt class="col-sm-4 text-secondary">Name</dt>
+    <dd class="col-sm-8">@Model.Name</dd>
+
+    <dt class="col-sm-4 text-secondary">Description</dt>
+    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</dd>
+
+    <dt class="col-sm-4 text-secondary">Linked Products</dt>
+    <dd class="col-sm-8">@Model.ProductCount</dd>
+</dl>
+
+<div class="d-flex justify-content-end">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+</div>

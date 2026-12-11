@@ -1,0 +1,53 @@
+﻿@model Inventory_Manager.ViewModels.LookupListViewModel
+@{
+    ViewData["Title"] = "Brands";
+}
+
+<div id="lookupApp" data-controller="Brands" data-singular="Brand">
+    <form id="antiForgeryHolder" method="post" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Brands</h2>
+        <button type="button" id="btnOpenCreate" class="btn btn-accent">+ New Brand</button>
+    </div>
+
+    <div id="ajaxFeedback" class="alert d-none alert-dismissible fade show" role="alert">
+        <span id="ajaxFeedbackText"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div class="card p-3 mb-3">
+        <form id="lookupSearchForm" class="row g-2 align-items-center">
+            <div class="col-md-8">
+                <input type="text" id="lookupSearchInput" value="@Model.SearchTerm" class="form-control"
+                       placeholder="Search by brand name..." />
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-accent">Search</button>
+                <button type="button" id="btnResetSearch" class="btn btn-outline-secondary">Reset</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="lookupListContainer" class="card p-3">
+        <partial name="_ListPartial" model="Model" />
+    </div>
+</div>
+
+<div class="modal fade" id="lookupModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark text-light border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title" id="lookupModalTitle">Brand</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="lookupModalBody"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lookup-ajax.js" asp-append-version="true"></script>
+}
